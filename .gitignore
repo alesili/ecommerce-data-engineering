@@ -55,3 +55,23 @@ marimo/_lsp/
 __marimo__/
 cython_debug/
 .pypirc
+
+# Python environment and secrets
+.venv/
+venv/
+.env
+.env.*
+
+# Raw source data
+data/raw/
+
+# Local database
+data/warehouse/
+
+# Downloaded archives
+*.zip
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
