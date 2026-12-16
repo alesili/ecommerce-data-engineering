@@ -75,3 +75,7 @@ data/warehouse/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Local DuckDB databases
+*.duckdb
+*.wal

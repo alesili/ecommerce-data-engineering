@@ -1,0 +1,215 @@
+version: 2
+
+models:
+  - name: stg_retail
+    description: >
+      Standardized staging model for the Online Retail II
+      dataset. Renames columns and applies appropriate
+      data types while preserving the original records.
+    columns:
+      - name: invoice_no
+        description: Invoice identifier.
+
+      - name: stock_code
+        description: Product identifier.
+
+      - name: description
+        description: Product description.
+
+      - name: quantity
+        description: Number of products purchased.
+
+      - name: invoice_timestamp
+        description: Date and time of the transaction.
+
+      - name: unit_price
+        description: Price per unit of the product.
+
+      - name: customer_id
+        description: >
+          Customer identifier. NULL values are preserved
+          when the customer is unknown.
+
+      - name: country
+        description: Country associated with the transaction.
+
+      - name: source_sheet
+        description: Original Excel worksheet name.
+
+  - name: dim_product
+    description: >
+      Product dimension based on distinct stock codes
+      observed in the transaction data. Product identity
+      is not independently verified.
+    columns:
+      - name: stock_code
+        description: Stock code recorded in the source transactions.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_customer
+    description: >
+      Customer dimension containing one row per distinct,
+      non-null customer identifier found in transactions.
+    columns:
+      - name: customer_id
+        description: Unique customer identifier.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: >
+      Continuous calendar dimension covering the full
+      transaction date range, including dates without transactions.
+    columns:
+      - name: date_day
+        description: Unique calendar date.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_retail_source_overlap_resolved
+    description: >
+      Line-level transaction model that resolves duplicated
+      invoices across the two original Excel worksheets.
+      When an invoice occurs in both sheets, the
+      Year 2010-2011 copy is retained. Repeated lines
+      within the selected sheet are preserved.
+    columns:
+      - name: invoice_no
+        description: Invoice identifier.
+        data_tests:
+          - not_null
+
+  - name: int_invoices_classified
+    description: >
+      Invoice-level model that classifies each invoice
+      according to its transaction type.
+    columns:
+      - name: invoice_no
+        description: Invoice identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: positive_line_count
+        description: Number of lines with positive quantities.
+        data_tests:
+          - not_null
+
+      - name: negative_line_count
+        description: Number of lines with negative quantities.
+        data_tests:
+          - not_null
+
+      - name: transaction_type
+        description: >
+          Invoice classification: credit note, non-credit
+          adjustment, mixed transaction, or positive sale.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - credit_note
+                  - non_credit_adjustment
+                  - mixed_transaction
+                  - positive_sale
+
+  - name: int_retail_enriched
+    description: >
+      Line-level transaction model enriched with the
+      transaction type assigned to each invoice.
+      Uses a LEFT JOIN to preserve all transaction lines.
+    columns:
+      - name: invoice_no
+        description: Invoice identifier.
+        data_tests:
+          - not_null
+
+      - name: transaction_type
+        description: Transaction classification inherited from the invoice.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - credit_note
+                  - non_credit_adjustment
+                  - mixed_transaction
+                  - positive_sale
+
+  - name: fct_retail_transactions
+    description: >
+      Transaction-line fact table containing the resolved
+      Online Retail II transactions, enriched with invoice
+      classifications and calculated line amounts.
+    columns:
+      - name: invoice_no
+        description: Invoice identifier.
+        data_tests:
+          - not_null
+
+      - name: stock_code
+        description: Product identifier.
+        data_tests:
+          - not_null
+
+      - name: transaction_type
+        description: Invoice transaction classification.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - credit_note
+                  - non_credit_adjustment
+                  - mixed_transaction
+                  - positive_sale
+
+      - name: line_amount
+        description: Quantity multiplied by unit price.
+        data_tests:
+          - not_null
+
+      - name: line_category
+        description: Provisional business classification of the transaction line.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - merchandise_candidate
+                  - shipping_charge
+                  - carriage_charge
+                  - packing_charge
+                  - discount_adjustment
+                  - bank_charge
+                  - marketplace_fee
+                  - bad_debt_adjustment
+                  - manual_adjustment
+
+  - name: int_retail_line_classified
+    description: >
+      Line-level model that assigns each transaction line
+      a provisional business category based on its stock code.
+      Original transaction records and amounts are preserved.
+    columns:
+      - name: line_category
+        description: Provisional classification of the transaction line.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - merchandise_candidate
+                  - shipping_charge
+                  - carriage_charge
+                  - packing_charge
+                  - discount_adjustment
+                  - bank_charge
+                  - marketplace_fee
+                  - bad_debt_adjustment
+                  - manual_adjustment
