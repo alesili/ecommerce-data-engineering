@@ -264,8 +264,6 @@ The ingestion script stops if the target table already exists, to prevent accide
 
 ### 6. Configure dbt
 
-### 6. Configure dbt
-
 Create a local dbt profile in:
 
 `~/.dbt/profiles.yml`
