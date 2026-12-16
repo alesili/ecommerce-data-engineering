@@ -98,3 +98,14 @@ jobs:
       - name: Build dbt models and run tests
         working-directory: ecommerce_dbt
         run: dbt build
+
+  docker-build:
+    name: Docker Image Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Build Docker image
+        run: docker build --tag ecommerce-data-pipeline:ci .
