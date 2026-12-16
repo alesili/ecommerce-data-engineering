@@ -41,7 +41,9 @@ The latest full dbt build included 9 models and 25 data tests, with zero warning
 | SQL | Data transformation and analysis |
 | dbt Core | Transformation management and testing |
 | pytest | Python ingestion tests |
-| Git / GitHub | Version control |
+| Docker | Reproducible application environment |
+| GitHub Actions | Automated continuous integration |
+| Git / GitHub | Version control and project hosting |
 
 ## Data Pipeline
 
@@ -107,11 +109,55 @@ Citation: Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Re
 
 ## Getting Started
 
-The repository includes the Python ingestion pipeline and dbt transformation project.
+### Run with Docker
 
-To reproduce the pipeline, you will need to download the original Excel dataset, install the dependencies, load the raw data into DuckDB, and configure dbt.
+**Prerequisites:**
 
-See the [dbt project README](ecommerce_dbt/README.md) for the complete installation, configuration, and execution instructions.
+- Docker Desktop installed and running.
+- The Online Retail II Excel dataset downloaded from the [UCI repository](https://archive.ics.uci.edu/dataset/502/online+retail+ii).
+
+Place the extracted workbook at:
+
+`data/raw/online_retail_II.xlsx`
+
+From the project root, run the following commands.
+
+**1. Create the output directory**
+
+```bash
+mkdir -p data/warehouse/docker
+```
+
+**2. Build the Docker image**
+
+```bash
+docker build -t ecommerce-data-pipeline:latest .
+```
+
+**3. Run the complete pipeline**
+
+```bash
+docker run --rm \
+  -v "$PWD/data/raw:/app/data/raw:ro" \
+  -v "$PWD/data/warehouse/docker:/app/data/warehouse" \
+  ecommerce-data-pipeline:latest
+```
+
+The container runs Python ingestion followed by dbt transformations and data tests.
+
+The resulting DuckDB database is saved locally at:
+
+`data/warehouse/docker/ecommerce.duckdb`
+
+The raw dataset is mounted read-only. The generated database persists outside the container.
+
+**Running the pipeline again**
+
+The ingestion script prevents overwriting an existing `retail_raw` table. For a fresh run, use a new empty output directory or remove the previous database after confirming you no longer need it.
+
+### Run locally without Docker
+
+For a local Python and dbt setup, see the [dbt project README](ecommerce_dbt/README.md).
 
 ## Project Scope and Limitations
 
