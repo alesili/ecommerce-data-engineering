@@ -1,0 +1,100 @@
+name: Data Pipeline CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    name: Python Ingestion Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run Python tests
+        run: python -m pytest -q
+
+  dbt-build:
+    name: Full dbt Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Download Online Retail II dataset
+        run: |
+          mkdir -p data/raw data/warehouse
+
+          curl --fail --location --retry 3 \
+            "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip" \
+            --output "$RUNNER_TEMP/online_retail_ii.zip"
+
+          unzip -q "$RUNNER_TEMP/online_retail_ii.zip" -d data/raw
+
+          xlsx_file=$(find data/raw -type f -iname "*.xlsx" -print -quit)
+
+          if [ -z "$xlsx_file" ]; then
+            echo "Excel dataset was not found."
+            exit 1
+          fi
+
+          if [ "$xlsx_file" != "data/raw/online_retail_II.xlsx" ]; then
+            mv "$xlsx_file" data/raw/online_retail_II.xlsx
+          fi
+
+      - name: Run Python ingestion
+        run: python src/ingestion/load_data.py
+
+      - name: Configure dbt profile
+        run: |
+          mkdir -p "$HOME/.dbt"
+
+          cat > "$HOME/.dbt/profiles.yml" <<EOF
+          ecommerce_dbt:
+            target: dev
+            outputs:
+              dev:
+                type: duckdb
+                path: $GITHUB_WORKSPACE/data/warehouse/ecommerce.duckdb
+                threads: 1
+          EOF
+
+      - name: Check dbt configuration
+        working-directory: ecommerce_dbt
+        run: dbt debug
+
+      - name: Build dbt models and run tests
+        working-directory: ecommerce_dbt
+        run: dbt build
