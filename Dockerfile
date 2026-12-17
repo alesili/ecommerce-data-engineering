@@ -31,5 +31,5 @@ RUN mkdir -p /root/.dbt && \
     '      threads: 1' \
     > /root/.dbt/profiles.yml
 
-# Run ingestion followed by dbt transformations and tests
-CMD ["sh", "-c", "python src/ingestion/load_data.py && cd ecommerce_dbt && dbt build"]
+# Run the complete data pipeline
+CMD ["sh", "src/ingestion/run_pipeline.sh"]

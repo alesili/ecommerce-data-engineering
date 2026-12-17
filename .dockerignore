@@ -8,9 +8,7 @@ __pycache__/
 .env.*
 !.env.example
 
-data/raw/
-data/processed/
-data/warehouse/
+data/
 
 ecommerce_dbt/target/
 ecommerce_dbt/logs/
