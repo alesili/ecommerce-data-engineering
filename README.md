@@ -49,28 +49,28 @@ The latest full dbt build included 9 models and 25 data tests, with zero warning
 
 The pipeline follows this flow:
 
-```text
-Online Retail II Excel Dataset
-           |
-           v
-     Python Ingestion
-           |
-           v
-     DuckDB Raw Table
-           |
-           v
-     dbt Transformations
-           |
-           v
-   Analytical Data Model
-           |
-      +----+----+
-      |         |
-      v         v
-  Fact Table  Dimensions
-                |
-          Product, Customer,
-             and Date
+```mermaid
+flowchart TD
+    A["UCI Online Retail II Dataset"]
+    B["Docker Pipeline"]
+    C["Download and Extract Dataset"]
+    D["Python Ingestion"]
+    E[("DuckDB: retail_raw")]
+    F["dbt Staging Models"]
+    G["dbt Intermediate Models"]
+    H["dbt Mart Models"]
+    I["Fact: fct_retail_transactions"]
+    J["Dimensions: Product, Customer, Date"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    H --> J
 ```
 
 The final analytical model consists of one transaction-line fact table and three dimensions, forming a star schema.
