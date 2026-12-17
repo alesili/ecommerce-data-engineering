@@ -51,26 +51,26 @@ The pipeline follows this flow:
 
 ```text
 Online Retail II Excel Dataset
-              |
-              v
-       Python Ingestion
-              |
-              v
-      DuckDB Raw Table
-              |
-              v
-       dbt Transformations
-              |
-              v
-       Analytical Data Model
-              |
-        +-----+-----+
-        |           |
-        v           v
-   Fact Table   Dimensions
-                   |
-             Product, Customer,
-                  and Date
+           |
+           v
+     Python Ingestion
+           |
+           v
+     DuckDB Raw Table
+           |
+           v
+     dbt Transformations
+           |
+           v
+   Analytical Data Model
+           |
+      +----+----+
+      |         |
+      v         v
+  Fact Table  Dimensions
+                |
+          Product, Customer,
+             and Date
 ```
 
 The final analytical model consists of one transaction-line fact table and three dimensions, forming a star schema.
@@ -114,11 +114,8 @@ Citation: Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Re
 **Prerequisites:**
 
 - Docker Desktop installed and running.
-- The Online Retail II Excel dataset downloaded from the [UCI repository](https://archive.ics.uci.edu/dataset/502/online+retail+ii).
 
-Place the extracted workbook at:
-
-`data/raw/online_retail_II.xlsx`
+The pipeline automatically downloads the Online Retail II dataset from the UCI repository.
 
 From the project root, run the following commands.
 
@@ -138,18 +135,22 @@ docker build -t ecommerce-data-pipeline:latest .
 
 ```bash
 docker run --rm \
-  -v "$PWD/data/raw:/app/data/raw:ro" \
   -v "$PWD/data/warehouse/docker:/app/data/warehouse" \
   ecommerce-data-pipeline:latest
 ```
 
-The container runs Python ingestion followed by dbt transformations and data tests.
+The container runs the following steps:
+
+1. Downloads and extracts the source dataset.
+2. Runs Python ingestion and loads the raw data into DuckDB.
+3. Executes dbt transformations.
+4. Runs dbt data tests.
 
 The resulting DuckDB database is saved locally at:
 
 `data/warehouse/docker/ecommerce.duckdb`
 
-The raw dataset is mounted read-only. The generated database persists outside the container.
+The database persists outside the container, while the container itself is removed after execution.
 
 **Running the pipeline again**
 
