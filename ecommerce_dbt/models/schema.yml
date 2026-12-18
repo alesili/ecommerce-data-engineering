@@ -213,3 +213,26 @@ models:
                   - marketplace_fee
                   - bad_debt_adjustment
                   - manual_adjustment
+
+  - name: mart_data_quality_summary
+    description: >
+      Summary of measurable data-quality indicators
+      calculated from the retail transaction fact table.
+      Preserves all transaction records and reports
+      missing or unusual values without filtering them out.
+    columns:
+      - name: metric_name
+        description: Name of the data-quality indicator.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: metric_value
+        description: Numeric value of the data-quality indicator.
+        data_tests:
+          - not_null
+
+      - name: metric_unit
+        description: Unit used to interpret the metric value.
+        data_tests:
+          - not_null                
