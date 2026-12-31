@@ -102,8 +102,25 @@ Transaction categories are provisional where the original source does not establ
 
 ### Engineering Documentation
 
-- [dbt Transformation Project](ecommerce_dbt/README.md) – architecture, models, business logic, testing, example SQL, and setup instructions.
-- [Data Quality Report](docs/data_quality_report.md) – source data profiling, ingestion validation, data quality findings, and data retention decisions.
+- [dbt Transformation Project](ecommerce_dbt/README.md) – architecture, models, business logic, testing, and setup instructions.
+- [Data Quality Report](docs/data_quality_report.md) – source data profiling, ingestion validation, and data quality findings.
+
+### Business Analysis
+
+- [Customer Concentration & Market Risk Report](docs/analytics/customer_concentration_market_risk_report.md) – customer dependency across international markets and business recommendations.
+- [Netherlands Customer Case Study](docs/analytics/netherlands_customer_case_study.md)
+- [Australia Customer Case Study](docs/analytics/australia_customer_case_study.md)
+- [EIRE Customer Case Study](docs/analytics/eire_customer_case_study.md)
+
+## Tableau Dashboard
+
+### International Market Performance – Business Overview
+
+An interactive dashboard providing an overview of international retail performance, including sales distribution across markets, product performance, and key business metrics.
+
+![International Market Performance – Business Overview](docs/images/business_overview.png)
+
+[Download the Tableau Packaged Workbook](tableau/international_market_performance.twbx)
 
 ### Business Analysis
 
