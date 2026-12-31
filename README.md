@@ -1,20 +1,20 @@
-# E-commerce Data Engineering Pipeline
+# E-commerce Data Engineering & Analytics
 
-An end-to-end data engineering project that transforms over one million raw retail transaction records into structured, validated analytical data using Python, DuckDB, SQL, and dbt.
+An end-to-end data engineering and analytics project that transforms over one million raw retail transaction records into structured, validated analytical data and business insights.
 
-The project focuses on data ingestion, data quality investigation, SQL transformations, dimensional modeling, and reliable data validation.
+Built with Python, DuckDB, SQL, and dbt, the project covers data ingestion, data quality investigation, dimensional modeling, automated testing, and business-focused analysis.
+
+The resulting data platform supports reproducible analytical workflows, customer and market performance analysis, and interactive Tableau dashboards.
 
 ## Business Questions
 
-The resulting data model supports analysis of questions such as:
+The analytical models and dashboards explore five key business areas:
 
-- How do transaction amounts change over time and across countries?
-- Which product codes have the highest recorded quantities and transaction amounts?
-- How are invoices distributed across sales, credit notes, and adjustments?
-- What amounts are associated with shipping charges, discounts, and other transaction categories?
-- How much transaction activity can be attributed to identified customers?
-
-These are analytical questions the data model enables, rather than claims that a complete business dashboard has already been developed.
+- **Product performance:** Which products generate the largest share of recorded sales, and how concentrated is demand?
+- **Sales trends:** How do transaction amounts and product demand change over time and across markets?
+- **Customer concentration:** How dependent are individual markets on a small number of customers?
+- **Market risk:** Which countries show the highest customer dependency, and where is customer diversification most needed?
+- **Customer portfolio changes:** Which products and customers contribute to market growth, retention, or decline?
 
 ## Project Results
 
