@@ -79,3 +79,7 @@ __pycache__/
 # Local DuckDB databases
 *.duckdb
 *.wal
+# Tableau temporary backup files
+tableau/.~*.twbr
+
+tableau/*.twb
