@@ -26,10 +26,18 @@ The analytical models and dashboards explore five key business areas:
 | Final fact table rows | 1,044,848 |
 | Product codes | 5,304 |
 | Customer identifiers | 5,942 |
+| dbt models | 10 |
+| dbt tests | 39 passed |
 | Python ingestion tests | 17 passed |
-| dbt build resources | 34 passed |
 
-The latest full dbt build included 9 models and 25 data tests, with zero warnings and zero errors.
+The project also includes:
+
+- 18 SQL analytical queries and additional market-specific analyses.
+- Customer concentration and market dependency risk analysis.
+- Country-level case studies covering the Netherlands, Australia, and EIRE.
+- A Tableau business overview dashboard and a customer concentration and market risk dashboard.
+
+The latest dbt build completed successfully, with all 39 tests passing.
 
 ## Technology Stack
 
@@ -90,12 +98,33 @@ Important decisions included:
 
 Transaction categories are provisional where the original source does not establish their formal accounting treatment.
 
-## Documentation
+## Documentation & Business Analysis
 
-Further details are available in the project documentation:
+### Engineering Documentation
 
 - [dbt Transformation Project](ecommerce_dbt/README.md) – architecture, models, business logic, testing, example SQL, and setup instructions.
 - [Data Quality Report](docs/data_quality_report.md) – source data profiling, ingestion validation, data quality findings, and data retention decisions.
+
+### Business Analysis
+
+- [Customer Concentration & Market Risk Report](docs/analytics/customer_concentration_market_risk_report.md) – comparison of customer dependency across international markets, risk findings, and business recommendations.
+- [Netherlands Customer Case Study](docs/analytics/netherlands_customer_case_study.md) – customer concentration and market performance.
+- [Australia Customer Case Study](docs/analytics/australia_customer_case_study.md) – customer dependency and transaction analysis.
+- [EIRE Customer Case Study](docs/analytics/eire_customer_case_study.md) – customer concentration and monthly sales trends.
+  
+## Tableau Dashboard
+
+### International Market Performance – Business Overview
+
+An interactive dashboard providing an overview of international retail performance, including sales distribution across markets, product performance, and key business metrics.
+
+The customer concentration and market dependency analysis is documented separately through SQL queries, analytical exports, and country-level case studies.
+
+The packaged Tableau workbook is available here:
+
+[Download the Tableau Packaged Workbook](tableau/international_market_performance.twbx)
+
+![International Market Performance – Business Overview](docs/images/business_overview.png)
 
 ## Dataset
 
